@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#F6F1E7"/><g transform="translate(512 512) scale(0.9248554913294798) translate(-512 -505.5)"><defs>
+    <mask id="cut-green" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <rect width="1024" height="1024" fill="#fff"/>
+    <clipPath id="half-top"><rect x="0" y="0" width="1024" height="568"/></clipPath>
+    <path d="M 455.30 673.66 A 194 194 0 1 1 567.79 755.39" fill="none" stroke="#000" stroke-width="120" clip-path="url(#half-top)"/></mask>
+    <mask id="cut-gold" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <rect width="1024" height="1024" fill="#fff"/>
+    <clipPath id="half-bottom"><rect x="0" y="568" width="1024" height="456"/></clipPath>
+    <path d="M 568.70 462.34 A 194 194 0 1 1 456.21 380.61" fill="none" stroke="#000" stroke-width="120" clip-path="url(#half-bottom)"/></mask>
+  </defs><path d="M 568.70 462.34 A 194 194 0 1 1 456.21 380.61" fill="none" stroke="#0C4F33" stroke-width="92" mask="url(#cut-green)"/><path d="M 455.30 673.66 A 194 194 0 1 1 567.79 755.39" fill="none" stroke="#D2AA35" stroke-width="92" mask="url(#cut-gold)"/><circle cx="566" cy="245" r="42" fill="#D2AA35"/><circle cx="670" cy="245" r="42" fill="#D2AA35"/></g></svg>
