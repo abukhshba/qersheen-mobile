@@ -11,6 +11,8 @@ interface AuthState {
   user: User | null;
   signIn: (payload: AuthPayload) => Promise<void>;
   signOut: (opts?: { remote?: boolean }) => Promise<void>;
+  /** Replace the signed-in user after a profile edit (kept on disk for offline start). */
+  updateUser: (user: User) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -33,6 +35,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await storage.setJSON(storage.KEYS.user, payload.user);
     queryClient.setQueryData(['subscription'], payload.subscription);
     setUser(payload.user);
+  }, []);
+
+  const updateUser = useCallback(async (next: User) => {
+    await storage.setJSON(storage.KEYS.user, next);
+    setUser(next);
   }, []);
 
   useEffect(() => {
@@ -58,7 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })();
   }, [signOut]);
 
-  const value = useMemo(() => ({ ready, user, signIn, signOut }), [ready, user, signIn, signOut]);
+  const value = useMemo(() => ({ ready, user, signIn, signOut, updateUser }), [ready, user, signIn, signOut, updateUser]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

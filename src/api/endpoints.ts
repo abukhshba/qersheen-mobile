@@ -1,7 +1,7 @@
 import { api } from './client';
 import type {
   Account, AccountType, AuthPayload, Budget, Category, DashboardSummary, Paginated, SubscriptionStatus,
-  SyncChange, SyncResult, Transaction, TransactionFilters, TxType, User, WeeklySummary, Debt, DebtDirection, DebtEntryType, DebtsOverview, ExpenseRange, ExpenseSeries,
+  SyncChange, SyncResult, Transaction, TransactionFilters, TxType, User, WeeklySummary, Debt, DebtDirection, DebtEntryType, DebtsOverview, ExpenseRange, Gender, ExpenseSeries,
 } from './types';
 
 export const authApi = {
@@ -10,6 +10,10 @@ export const authApi = {
     api.post<AuthPayload>('/auth/register', { ...body, device_name: 'mobile' }),
   logout: () => api.post<null>('/auth/logout'),
   me: () => api.get<{ user: User; subscription: SubscriptionStatus }>('/auth/me'),
+  updateProfile: (body: { name: string; email: string; phone: string | null; gender: Gender | null }) =>
+    api.put<{ user: User }>('/auth/me', body),
+  changePassword: (body: { current_password: string; password: string; password_confirmation: string }) =>
+    api.put<null>('/auth/password', body),
 };
 
 export const dashboardApi = {

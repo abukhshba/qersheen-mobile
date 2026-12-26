@@ -16,6 +16,8 @@ import { DebtDetailScreen } from '../screens/DebtDetailScreen';
 import { DebtEntryFormScreen } from '../screens/DebtEntryFormScreen';
 import { DebtFormScreen } from '../screens/DebtFormScreen';
 import { DebtsScreen } from '../screens/DebtsScreen';
+import { ChangePasswordScreen } from '../screens/ChangePasswordScreen';
+import { EditProfileScreen } from '../screens/EditProfileScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { TransactionFormScreen } from '../screens/TransactionFormScreen';
 import { TransactionsScreen } from '../screens/TransactionsScreen';
@@ -106,6 +108,8 @@ export function RootNavigator() {
                   <Stack.Screen name="AccountForm" component={AccountFormScreen} options={{ title: 'حساب' }} />
                   <Stack.Screen name="DebtForm" component={DebtFormScreen} options={{ title: 'شخص جديد' }} />
                   <Stack.Screen name="DebtEntryForm" component={DebtEntryFormScreen} options={{ title: 'حركة جديدة' }} />
+                  <Stack.Screen name="EditProfile" component={EditProfileScreen} options={{ title: 'بياناتي' }} />
+                  <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} options={{ title: 'تغيير كلمة السر' }} />
                 </Stack.Group>
               </>
             ) : (

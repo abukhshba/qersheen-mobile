@@ -18,6 +18,10 @@ const ACCOUNT_META: Record<AccountType, { icon: keyof typeof Ionicons.glyphMap; 
   wallet: { icon: 'phone-portrait-outline', label: 'محفظة' },
 };
 const PAPER = colors.bg;
+const SETTINGS: Array<{ screen: 'EditProfile' | 'ChangePassword'; icon: keyof typeof Ionicons.glyphMap; title: string; subtitle: string }> = [
+  { screen: 'EditProfile', icon: 'person-outline', title: 'بياناتي', subtitle: 'الاسم والإيميل والموبايل والنوع' },
+  { screen: 'ChangePassword', icon: 'lock-closed-outline', title: 'تغيير كلمة السر', subtitle: 'هيخرّج أي جهاز تاني داخل بحسابك' },
+];
 
 function SubscriptionCard({ s }: { s: SubscriptionStatus }) {
   if (s.plan === 'trial' && s.has_pro_access) {
@@ -93,6 +97,24 @@ export function ProfileScreen() {
           <AppText variant="muted">{user?.email}</AppText>
           {user?.phone ? <AppText variant="muted">{user.phone}</AppText> : null}
         </View>
+      </View>
+
+      <View style={styles.panel}>
+        {SETTINGS.map((row, i) => (
+          <Pressable
+            key={row.screen}
+            onPress={() => nav.navigate(row.screen)}
+            style={({ pressed }) => [styles.accountRow, i > 0 && styles.rowDivider, pressed && { opacity: 0.7 }]}
+            accessibilityRole="button"
+          >
+            <View style={styles.accountIcon}><Ionicons name={row.icon} size={20} color={colors.primary} /></View>
+            <View style={{ flex: 1 }}>
+              <AppText style={styles.accountName}>{row.title}</AppText>
+              <AppText variant="small">{row.subtitle}</AppText>
+            </View>
+            <Ionicons name="chevron-back" size={18} color={colors.muted} />
+          </Pressable>
+        ))}
       </View>
 
       {sub.data && <SubscriptionCard s={sub.data} />}

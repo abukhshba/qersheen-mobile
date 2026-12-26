@@ -14,11 +14,14 @@ export interface Paginated<T> {
   meta: { current_page: number; last_page: number; per_page: number; total: number };
 }
 
+export type Gender = 'male' | 'female';
+
 export interface User {
   id: number;
   name: string;
   email: string;
   phone: string | null;
+  gender: Gender | null;
   currency: string;
   timezone: string;
 }

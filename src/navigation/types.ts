@@ -16,6 +16,8 @@ export type RootStackParamList = {
   TransactionForm: { transaction?: Transaction; type?: TxType } | undefined;
   BudgetForm: { month: string; budget?: Budget };
   AccountForm: { account?: Account } | undefined;
+  EditProfile: undefined;
+  ChangePassword: undefined;
   Debts: undefined;
   DebtDetail: { id: number; name: string };
   DebtForm: { direction?: DebtDirection } | undefined;
