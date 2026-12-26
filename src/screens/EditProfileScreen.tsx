@@ -11,13 +11,11 @@ import { useAuth } from '../store/auth';
 import { colors, spacing } from '../theme';
 import { fonts } from '../theme/fonts';
 
-type GenderChoice = Gender | 'none';
-
 const schema = z.object({
   name: z.string().trim().min(1, 'اكتب اسمك').max(100, 'الاسم طويل جداً'),
   email: z.string().trim().min(1, 'اكتب الإيميل').email('الإيميل مش صحيح'),
   phone: z.string().trim().max(20, 'رقم الموبايل مش صحيح'), // format (incl. Arabic digits, +20) is checked by the server
-  gender: z.enum(['male', 'female', 'none']),
+  gender: z.enum(['male', 'female']).nullable(), // null only until the user picks one
 });
 type Form = z.infer<typeof schema>;
 
@@ -27,7 +25,7 @@ export function EditProfileScreen() {
   const { user, updateUser } = useAuth();
   const { control, handleSubmit, setError, formState: { errors, isSubmitting, isDirty } } = useForm<Form>({
     resolver: zodResolver(schema),
-    defaultValues: { name: user?.name ?? '', email: user?.email ?? '', phone: user?.phone ?? '', gender: user?.gender ?? 'none' },
+    defaultValues: { name: user?.name ?? '', email: user?.email ?? '', phone: user?.phone ?? '', gender: user?.gender ?? null },
   });
 
   const onSubmit = handleSubmit(async (v) => {
@@ -36,7 +34,7 @@ export function EditProfileScreen() {
         name: v.name.trim(),
         email: v.email.trim(),
         phone: v.phone.trim() || null,
-        gender: v.gender === 'none' ? null : v.gender,
+        gender: v.gender,
       });
       await updateUser(fresh);
       nav.goBack();
@@ -66,10 +64,10 @@ export function EditProfileScreen() {
 
         <AppText style={styles.label}>النوع</AppText>
         <Controller control={control} name="gender" render={({ field }) => (
-          <Segmented<GenderChoice>
-            value={field.value}
+          <Segmented<Gender>
+            value={field.value ?? ('' as Gender)}
             onChange={field.onChange}
-            options={[{ value: 'male', label: 'ذكر' }, { value: 'female', label: 'أنثى' }, { value: 'none', label: 'مش محدد' }]}
+            options={[{ value: 'male', label: 'ذكر' }, { value: 'female', label: 'أنثى' }]}
           />
         )} />
 
