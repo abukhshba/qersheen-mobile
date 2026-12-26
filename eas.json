@@ -5,11 +5,11 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_BASE_URL": "https://api.qershen.app/api/v1" }
+      "env": { "EXPO_PUBLIC_API_BASE_URL": "https://qersheen.shoplyeg.com/api/v1" }
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_API_BASE_URL": "https://api.qershen.app/api/v1" }
+      "env": { "EXPO_PUBLIC_API_BASE_URL": "https://qersheen.shoplyeg.com/api/v1" }
     }
   },
   "submit": { "production": {} }
