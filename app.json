@@ -53,6 +53,13 @@
           "imageWidth": 240,
           "resizeMode": "contain"
         }
+      ],
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "قرشين بيستخدم بصمة الوش عشان يفتح حسابك بسرعة وأمان."
+        }
       ]
     ],
     "backgroundColor": "#F6F1E7",

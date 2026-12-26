@@ -23,6 +23,7 @@ import { TransactionFormScreen } from '../screens/TransactionFormScreen';
 import { TransactionsScreen } from '../screens/TransactionsScreen';
 import { LoginScreen } from '../screens/auth/LoginScreen';
 import { RegisterScreen } from '../screens/auth/RegisterScreen';
+import { LockScreen } from '../screens/auth/LockScreen';
 import { useAuth } from '../store/auth';
 import { colors } from '../theme';
 import { fonts } from '../theme/fonts';
@@ -78,7 +79,7 @@ function Tabs() {
 }
 
 export function RootNavigator() {
-  const { ready, user } = useAuth();
+  const { ready, user, locked } = useAuth();
   const [splash, setSplash] = useState(true);
   const hideSplash = useCallback(() => setSplash(false), []);
 
@@ -121,6 +122,7 @@ export function RootNavigator() {
           </Stack.Navigator>
         </NavigationContainer>
       )}
+      {ready && user && locked && <LockScreen active={!splash} />}
       {splash && <BrandSplash ready={ready} onDone={hideSplash} />}
     </View>
   );

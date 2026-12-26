@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { Alert, Image, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Alert, Image, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import type { AccountType, SubscriptionStatus } from '../api/types';
 import { SectionTitle } from '../components/Brand';
 import { AppText, Button } from '../components/ui';
@@ -10,6 +11,7 @@ import { useAuth } from '../store/auth';
 import { colors, radius, spacing } from '../theme';
 import { fonts } from '../theme/fonts';
 import { formatMoney } from '../utils/money';
+import { biometricAvailable, biometricLabel } from '../utils/biometric';
 import { openUpgrade } from '../utils/upgrade';
 
 const ACCOUNT_META: Record<AccountType, { icon: keyof typeof Ionicons.glyphMap; label: string }> = {
@@ -18,7 +20,7 @@ const ACCOUNT_META: Record<AccountType, { icon: keyof typeof Ionicons.glyphMap; 
   wallet: { icon: 'phone-portrait-outline', label: 'محفظة' },
 };
 const PAPER = colors.bg;
-const SETTINGS: Array<{ screen: 'EditProfile' | 'ChangePassword'; icon: keyof typeof Ionicons.glyphMap; title: string; subtitle: string }> = [
+const SETTINGS: { screen: 'EditProfile' | 'ChangePassword'; icon: keyof typeof Ionicons.glyphMap; title: string; subtitle: string }[] = [
   { screen: 'EditProfile', icon: 'person-outline', title: 'بياناتي', subtitle: 'الاسم والإيميل والموبايل والنوع' },
   { screen: 'ChangePassword', icon: 'lock-closed-outline', title: 'تغيير كلمة السر', subtitle: 'هيخرّج أي جهاز تاني داخل بحسابك' },
 ];
@@ -71,7 +73,11 @@ function SubscriptionCard({ s }: { s: SubscriptionStatus }) {
 
 export function ProfileScreen() {
   const nav = useNavigation();
-  const { user, signOut } = useAuth();
+  const { user, signOut, biometricOn, setBiometric } = useAuth();
+  const [bio, setBio] = useState<{ available: boolean; label: string }>({ available: false, label: 'البصمة' });
+  useEffect(() => {
+    void Promise.all([biometricAvailable(), biometricLabel()]).then(([available, label]) => setBio({ available, label }));
+  }, []);
   const sub = useSubscription();
   const accounts = useAccounts();
   const pending = useOutbox().length;
@@ -115,6 +121,21 @@ export function ProfileScreen() {
             <Ionicons name="chevron-back" size={18} color={colors.muted} />
           </Pressable>
         ))}
+        <View style={[styles.accountRow, styles.rowDivider]}>
+          <View style={styles.accountIcon}><Ionicons name="finger-print" size={20} color={colors.primary} /></View>
+          <View style={{ flex: 1 }}>
+            <AppText style={styles.accountName}>الدخول بـ{bio.label}</AppText>
+            <AppText variant="small">{bio.available ? 'افتح قرشين من غير كلمة السر' : 'سجّل بصمة في إعدادات الموبايل الأول'}</AppText>
+          </View>
+          <Switch
+            value={biometricOn}
+            onValueChange={(on) => void setBiometric(on)}
+            disabled={!bio.available && !biometricOn}
+            trackColor={{ true: colors.primary, false: colors.border }}
+            thumbColor={colors.card}
+            accessibilityLabel={`الدخول بـ${bio.label}`}
+          />
+        </View>
       </View>
 
       {sub.data && <SubscriptionCard s={sub.data} />}
