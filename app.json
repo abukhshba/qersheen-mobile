@@ -13,7 +13,8 @@
       "bundleIdentifier": "com.abukhshba.qershen",
       "infoPlist": {
         "CFBundleDevelopmentRegion": "ar",
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "ExpoLocalization_forcesRTL": true
       }
     },
     "android": {
@@ -35,7 +36,10 @@
     },
     "extra": {
       "supportsRTL": true,
-      "forcesRTL": true
+      "forcesRTL": true,
+      "eas": {
+        "projectId": "6995e977-8db5-471b-8a5f-7498d922d570"
+      }
     },
     "plugins": [
       "@react-native-community/datetimepicker",
@@ -51,6 +55,7 @@
         }
       ]
     ],
-    "backgroundColor": "#F6F1E7"
+    "backgroundColor": "#F6F1E7",
+    "owner": "mahmoudabukhashaba"
   }
 }
